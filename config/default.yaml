@@ -1,0 +1,108 @@
+# Default configuration file for replication of CBO's estimate of tariff policy as of Nov 15, 2025 (https://www.cbo.gov/publication/61877)
+
+# General Settings
+general:
+  scenario_name:                  "nov15_tariff_policy"                   # Name of results subdirectory and various output files
+  new_data:                       false                                   # (true/false) pull new data from API if true; pull from local file if false
+  preset_tariff_spec:             null                                    # (null/"file_name.csv") preset tariff specification file name in inputs/tariff_specifications  
+  multiprocessing:                false                                   # (true/false) whether to use multiprocessing  
+
+# Data Settings
+data:
+  pull_date:                      "2025-11-12"                            # (str) YYYY-MM-DD // date user downloaded import data
+  year:                           2024                                    # (int) YYYY // year of import data to be downloaded
+  api_key:                        null                                    # (null/str) Optional API key for data download          
+
+# Tariff Specifications
+tariffs:
+  reciprocals:
+    country_rates:                "aug_1_recip_updated.csv"               # Country-specific reciprocal rates
+    default_rate:                 10                                      # Default reciprocal rate for countries not listed          
+
+  lists:                                                                  # Input file names for various lists of HTS codes found in inputs/hts_lists
+    annex_2:                      "annex_2_september.csv"                 # Products exempted from reciprocal tariffs
+    eu_natural_resources:         "eu_nat_resources.csv"                  # List of natural resources from EU 
+    civil_aircraft:               "aircraft.csv"                          # List of products that qualify for civil aircraft and parts exemptions
+    pharma_inputs:                "pharma_inputs.csv"                     # List of pharmaceutical inputs 
+    brazil_exemptions:            "brazil_exemptions.csv"                 # List of products exempted from additional Brazil tariffs
+    alum_steel_232:               "alum_steel.csv"                        # List of aluminum and steel products
+    alum_steel_deriv_232_high:    "alst_deriv_h.csv"                      # List of aluminum and steel derivative products (deemed to have high metal content)
+    alum_steel_deriv_232_low:     "alst_deriv_l.csv"                      # List of aluminum and steel derivative products (deemed to have low metal content)
+    copper_deriv_232:             "copper.csv"                            # List of copper derivative products
+    auto_parts_232:               "auto_parts.csv"                        # List of auto parts
+    autos_232:                    "autos.csv"                             # List of autos               
+    wood_232:                     "wood.csv"                              # List of wood products
+    upholstery_232:               "upholstery.csv"                        # List of upholstery products
+    cabinets_232:                 "cabinets.csv"                          # List of cabinet products
+    trucks_nonbus_232:            "trucks_nonbus.csv"                     # List of non-bus trucks
+    trucks_bus_232:               "trucks_bus.csv"                        # List of buses
+    trucks_parts_232:             "trucks_parts.csv"                      # List of truck parts
+    ca_energy:                    "energy.csv"                            # List of energy products from Canada that receive different tariff rate 
+
+  rates:                                                                  # Statuatory rates                      
+    eu_capped_rate:               15                                      # Cap on MFN + new tariffs for EU
+    jp_capped_rate:               15                                      # Cap on MFN + new tariffs for Japan    
+    mx_base_rate:                 25                                      # Base tariff rate for Mexico              
+    mx_tomato_rate:               17                                      # Tariff rate for Mexican tomatoes
+    ca_base_rate:                 35                                      # Base tariff rate for Canada
+    ca_energy_rate:               10                                      # Tariff rate for Canadian energy products
+    camx_potash_rate:             10                                      # Tariff rate for Canadian and Mexican potash
+    brazil_added_rate:            40                                      # Additional tariff rate for Brazil
+    china_added_rate:             10                                      # Additional tariff rate for China
+    auto_rate:                    25                                      # Tariff rate for auto 232s
+    auto_parts_rate:              25                                      # Tariff rate for auto parts 232s
+    uk_autos_parts_rate:          25                                      # Tariff rate for UK autos and parts
+    alum_steel_rate:              50                                      # Tariff rate for aluminum and steel 232s
+    alum_steel_deriv_rate:        50                                      # Tariff rate for aluminum and steel derivative products
+    uk_alum_steel_rate:           25                                      # Tariff rate for UK aluminum and steel
+    ru_alum_rate:                 200                                     # Tariff rate for Russian aluminum            
+    copper_deriv_rate:            50                                      # Tariff rate for copper derivative products
+    wood_rate:                    10                                      # Tariff rate for wood products
+    upholstery_rate:              25                                      # Tariff rate for upholstery products
+    cabinets_rate:                25                                      # Tariff rate for cabinet products
+    trucks_bus_rate:              10                                      # Tariff rate for buses
+    trucks_nonbus_rate:           25                                      # Tariff rate for non-bus trucks
+    trucks_parts_rate:            25                                      # Tariff rate for truck parts
+
+  misc_params:                                                            # Assumptions regarding application of tariffs              
+    ca_usmca_cost:                3                                       # Ad-valorem equivalent for complying with USMCA rules of origin for Canada (non-revenue generating)  
+    mx_usmca_cost:                3                                       # Ad-valorem equivalent for complying with USMCA rules of origin for Mexico (non-revenue generating)             
+    civil_aircraft_share:         0.50                                    # Share aircraft/parts list that is exempted from tariffs
+    copper_deriv_share:           0.90                                    # Share of copper derivative products that are subject to tariffs
+    alum_steel_deriv_high_share:  0.75                                    # Share of aluminum and steel derivative products (high metal content) that are subject to tariffs
+    alum_steel_deriv_low_share:   0.25                                    # Share of aluminum and steel derivative products (low metal content) that are subject to tariffs
+    auto_parts_rebate:            -5                                      # Rebate rate for auto parts
+    us_content_ca_autos:          0.50                                    # US content share for Canadian autos
+    us_content_mx_autos:          0.35                                    # US content share for Mexican autos
+    us_content_ca_trucks:         0.50                                    # US content share for Canadian trucks
+    us_content_mx_trucks:         0.50                                    # US content share for Mexican trucks
+
+# CTAM Parameters          
+CTAM:
+  forecast_end:                   2035                                                  # (int) Last year of forecast period  
+  output_extras:                  false                                                 # (true/false) Whether to output .pkl file of raw results intermeidiates CSVs for debugging
+  exporter_absorption:            5                                                     # (int or float) Percentage of tariff rate increase absorbed by exporters
+  actuals:                        {'2025': 86.495}                                      # (dict) Actual tariff revenue in specified year, calculated as difference between Treasury-reported customs revenue and January 2025 base (incl. JCT offset)
+  selected_countries:             {                                                     # (list) List of country codes to report results (others incl. in Rest of World). See /inputs/country_codes/.
+                                  'Non-USMCA Canada'  : '1220',
+                                  'Non-USMCA Mexico'  : '2010',
+                                  'Germany'           : '4280', 
+                                  'China'             : '5700',
+                                  'Japan'             : '5880', 
+                                  'USMCA Canada'      : '1221', 
+                                  'USMCA Mexico'      : '2011'
+                                  }      
+  
+  input_files:                                                                                              # (list) Input file paths for various data files
+    cmac_imports:                 ["cmac_imports", "CBO_Jan_2025_nominal_goods_projection.csv"]             # Import growth path underlying CBO's January 2025 base
+    hts_crosswalk:                ["commodity_crosswalks", "commodity_crosswalk_Jan_2023_with_cmac.csv"]    # HTS to NAICS to end-use crosswalk 
+    sector_elas:                  ["elasticities", "centered5_f2f_constructed_elas.csv"]                    # NAICS 4 sector foreign to foreign elasticities (substitution among foreign sources)
+    boehm_elas:                   ["elasticities", "boehm_elasticities.csv"]                                # Boehm et al. (2019) elasticities
+    offset:                       ["offset", "2025OffsetPostHR1.csv"]                                       # JCT income and payroll tax offset
+    usmca_utilization_rates:      ["USMCA", "usmca_utilization_rates.csv"]                                  # Product-by-product USMCA utilization rates
+    reimports:                    ["hts_lists", "reimports_and_mil.csv"]                                    # List of reimports and military products to be excluded from CES model
+
+
+    
+
+  

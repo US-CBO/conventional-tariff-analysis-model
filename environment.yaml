@@ -1,0 +1,12 @@
+name: ctam_venv
+channels:
+  - defaults
+dependencies:
+  - python=3.10.9
+  - pandas=1.5.3
+  - numpy=1.23.5
+  - numba=0.56.4
+  - llvmlite=0.39.1
+  - requests=2.28.1
+  - pyyaml=6.0
+  - openpyxl=3.0.10
