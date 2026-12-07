@@ -232,7 +232,7 @@ def set_camx_rates(cd, all_countries, hts_sets, reciprocals, rates, misc_params)
     potash_mask = all_countries['I_COMMODITY'].str.startswith('28152000')
     all_countries.loc[potash_mask & (all_countries['CTY_CODE'].isin(["1220", "2010"])), 'new_rate'] = rates['camx_potash_rate']
 
-    tomato_mask = all_countries['I_COMMODITY'].str.startswith('702002')
+    tomato_mask = all_countries['I_COMMODITY'].str.startswith('0702')
     all_countries.loc[tomato_mask & (all_countries['CTY_CODE'].isin(["2010", "2011"])), 'new_rate'] += rates['mx_tomato_rate']
     
     return all_countries
